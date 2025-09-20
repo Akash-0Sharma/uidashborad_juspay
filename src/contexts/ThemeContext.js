@@ -1,0 +1,59 @@
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useMemo,
+  useEffect,
+} from "react"
+
+const ThemeContext = createContext()
+
+export const useTheme = () => {
+  const themeContext = useContext(ThemeContext)
+  if (!themeContext) {
+    throw new Error("useTheme hook must be used within a ThemeProvider")
+  }
+  return themeContext
+}
+
+export const ThemeContextProvider = ({ children }) => {
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      const savedTheme = localStorage.getItem("app-dark-mode")
+      if (savedTheme !== null) {
+        return JSON.parse(savedTheme)
+      }
+      return false
+    } catch (err) {
+      console.warn("Error reading theme from localStorage:", err)
+      return false
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("app-dark-mode", JSON.stringify(isDarkMode))
+    } catch (error) {
+      console.warn("Failed to save theme preference:", error)
+    }
+  }, [isDarkMode])
+
+  const handleToggleTheme = () => {
+    setIsDarkMode((prevMode) => !prevMode)
+  }
+
+  const contextValue = useMemo(() => {
+    return {
+      darkMode: isDarkMode,
+      toggleDarkMode: handleToggleTheme,
+    }
+  }, [isDarkMode])
+
+  return (
+    <ThemeContext.Provider value={contextValue}>
+      {children}
+    </ThemeContext.Provider>
+  )
+}
+
+export default ThemeContext
