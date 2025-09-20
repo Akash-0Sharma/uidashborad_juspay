@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from "react"
+import React, { useState, useCallback } from "react"
 import {
   AppBar,
   Toolbar,
@@ -10,11 +10,8 @@ import {
   Avatar,
   Menu,
   MenuItem,
-  Paper,
   List,
   ListItem,
-  ListItemText,
-  Chip,
   InputAdornment,
   useMediaQuery,
   useTheme as useMuiTheme,
@@ -62,7 +59,6 @@ const Header = ({ currentPage = "Default", onMenuClick }) => {
   const { darkMode, toggleDarkMode } = useTheme()
   const muiTheme = useMuiTheme()
   const isMobile = useMediaQuery(muiTheme.breakpoints.down("md"))
-  const isTablet = useMediaQuery(muiTheme.breakpoints.down("lg"))
   const [notifMenuAnchor, setNotifMenuAnchor] = useState(null)
   const [userMenuAnchor, setUserMenuAnchor] = useState(null)
 

@@ -1,11 +1,10 @@
-import React, { useState, useMemo } from "react"
+import React, { useState } from "react"
 import {
   Box,
   Typography,
   List,
   ListItem,
   Avatar,
-  Button,
   IconButton,
   useMediaQuery,
   useTheme as useMuiTheme,
@@ -109,8 +108,8 @@ const RightSidebar = ({ open, onClose }) => {
   const muiTheme = useMuiTheme()
   const isMobile = useMediaQuery(muiTheme.breakpoints.down("md"))
   const [notifications, setNotifications] = useState(NOTIFICATIONS.slice(0, 3))
-  const [activities, setActivities] = useState(ACTIVITIES.slice(0, 3))
-  const [contacts, setContacts] = useState(CONTACTS.slice(0, 4))
+  const [activities] = useState(ACTIVITIES.slice(0, 3))
+  const [contacts] = useState(CONTACTS.slice(0, 4))
 
   const addNotification = (newNotification) => {
     setNotifications((prev) => [newNotification, ...prev.slice(0, 2)])
