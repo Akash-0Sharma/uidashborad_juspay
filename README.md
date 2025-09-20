@@ -6,7 +6,7 @@ A fully responsive, feature-rich dashboard application built with React and Mate
 
 ## 🚀 Live Demo
 
-**Deployed Application:** [Your Deploy URL Here]
+**Deployed Application:** [https://68ce6c5fe5f1d10008acd002--taupe-begonia-10bf80.netlify.app/]
 
 ## ✨ Features
 
